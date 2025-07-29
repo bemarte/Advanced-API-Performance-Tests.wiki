@@ -1,25 +1,27 @@
 # 📊 Testes de Performance com K6
 
-Documentação de testes de performance realizados por meio de simulações automatizadas com foco nos seguintes cenários:
+Esta Wiki apresenta uma abordagem **prática** e orientada a **cenários reais** para testes de performance, utilizando **Postman** e **K6**.
 
-- **Teste Padrão** ("Caminho Feliz")
-- **Testes com Manipulação de Carga via Payload**
-- **Testes de Robustez no Header**
-- **Testes de Robustez no Corpo da Requisição**
-- **Teste de Limites de API** (Throttling / Rate Limiting)
+As simulações visam validar a **resiliência**, **eficiência** e os **limites operacionais** de APIs e sistemas backend, abordando os principais pontos críticos de uma aplicação:
+
+- ✅ **Fluxo Padrão**: validação do *"caminho feliz"*
+- 📦 **Carga via Payload**: impacto de diferentes tamanhos de requisição
+- 🔐 **Headers**: comportamento frente a cabeçalhos ausentes ou malformados
+- 🧱 **Body**: robustez na estrutura e tipo dos dados enviados
+- 🚦 **Rate Limiting**: resposta sob pressão e tentativa de evasão de limites
 
 ---
 
 ## 📑 Sumário
 
-- [🧰 Ferramentas Utilizadas](#-ferramentas-utilizadas)
-- [🧱 Estrutura dos Testes](#-estrutura-dos-testes)
-- [📂 Casos de Teste por Abordagem](#-casos-de-teste-por-abordagem)
-  - [✅ Testes Padrão](#1--testes-padrão--caminho-feliz)
-  - [📦 Payload / Carga](#2--testes-com-manipulação-de-carga-via-payload)
-  - [🔐 Headers](#3--testes-de-robustez-no-header)
-  - [🧱 Corpo da Requisição](#4--testes-de-robustez-no-corpo-da-requisição)
-  - [🚦 Rate Limiting](#5--teste-de-throttling-ou-rate-limiting)
+- [Ferramentas Utilizadas](#-ferramentas-utilizadas)
+- [Estrutura dos Testes](#-estrutura-dos-testes)
+- [Casos de Teste por Abordagem](#-casos-de-teste-por-abordagem)
+  1. [Testes Padrão](#1--testes-padrão--caminho-feliz)
+  2. [Testes com Manipulação de Carga via Payload](#2--testes-com-manipulação-de-carga-via-payload)
+  3. [Testes de Robustez no Header](#3--testes-de-robustez-no-header)
+  4. [Testes de Robustez no Corpo da Requisição](#4--testes-de-robustez-no-corpo-da-requisição)
+  5. [Teste de Throttling ou Rate Limiting](#5--teste-de-throttling-ou-rate-limiting)
 
 ---
 
@@ -42,6 +44,8 @@ Cada tópico é formado pela seguinte estrutura de básica de tópicos:
 4. **Execução e análise** dos resultados (falhas, gargalos, padrões)
 5. **Conclusão técnica** com propostas de melhorias
 
+> **Observação**: nesta Wiki os parâmetros de requisição e resposta são fictícios para fins didáticos.  
+> No entanto, os scripts são reais e funcionais, com base em padrões e situações vivenciadas por este que vos fala :p 
 ---
 
 ## 📂 Casos de Teste por Abordagem
