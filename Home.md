@@ -1,51 +1,106 @@
-# 🧪 Testes de Performance com K6
+# 📊 Testes de Performance com K6
 
-Documentação dos testes de performance aplicados via simulações com VUs, iteração, variação de headers e bodies, manipulação de carga, e condições anômalas.
+Documentação de testes de performance realizados por meio de simulações automatizadas com foco nos seguintes cenários:
 
----
-
-## 1. ✅ [Testes de Fluxo Nominal](./fluxo-ideal) ('Caminho feliz')
-- Fluxo Ideal (caminho feliz)
-
----
-
-## 2. 📦 [Testes com Manipulação de Carga via Payload](./body-payload) (Tamanho de Requisição)
-### 📌 Payload Size Testing: 5MB, 50MB, 150MB
-- Arquivo de Requisição – 5MB
-- Arquivo de Requisição – 50MB
-- Arquivo de Requisição – 150MB
+- **Teste Padrão** ("Caminho Feliz")
+- **Testes com Manipulação de Carga via Payload**
+- **Testes de Robustez no Header**
+- **Testes de Robustez no Corpo da Requisição**
+- **Teste de Limites de API** (Throttling / Rate Limiting)
 
 ---
 
-## 3. 🔐 [Testes de Robustez no Header](./teste-header) (Headers Malformados e Omitidos)
-### 📌 Verificação de Headers
-- Header Faltante
-- Header Malformado
-- Header Proxy/Segurança
+## 📑 Sumário
+
+- [🧰 Ferramentas Utilizadas](#-ferramentas-utilizadas)
+- [🧱 Estrutura dos Testes](#-estrutura-dos-testes)
+- [📂 Casos de Teste por Abordagem](#-casos-de-teste-por-abordagem)
+  - [✅ Testes Padrão](#1--testes-padrão--caminho-feliz)
+  - [📦 Payload / Carga](#2--testes-com-manipulação-de-carga-via-payload)
+  - [🔐 Headers](#3--testes-de-robustez-no-header)
+  - [🧱 Corpo da Requisição](#4--testes-de-robustez-no-corpo-da-requisição)
+  - [🚦 Rate Limiting](#5--teste-de-throttling-ou-rate-limiting)
 
 ---
 
-## 4. 🧱 [Testes de Robustez no Corpo da Requisição](./teste-tam-req) (Body Incomum ou Inválido)
-### 📌 Validação do Corpo da Requisição (Body)
-- Body com Campos Extras
-- Body Malformado (JSON inválido)
-- Body com Tipos Incorretos
+## 🧰 Ferramentas Utilizadas
+
+| Ferramenta | Link |
+|-----------|------|
+| **K6** - Execução dos testes | [Instalar K6](https://grafana.com/docs/k6/latest/set-up/install-k6/) |
+| **Postman** - Análise e estruturação inicial | [Postman](https://www.postman.com/downloads/) |
 
 ---
 
-## 5.🚦[Teste de Throttling ou Rate Limiting](./teste-rate-limiting) (Limites de API)
+## 🧱 Estrutura dos Testes
 
-Avaliação do comportamento da API quando submetida a volume excessivo de requisições, observando:
+Cada tópico é formado pela seguinte estrutura de básica de tópicos:
 
-### 📌 Políticas de limitação: 429
-- Análise de respostas das políticas de limitação de api (ex: 429 Too Many Requests)
+1. **Análise inicial** das requisições/respostas com **Postman**
+2. **Definição da abordagem de teste** (Headers, Body, Payload etc.)
+3. **Criação do script de performance** no **K6**
+4. **Execução e análise** dos resultados (falhas, gargalos, padrões)
+5. **Conclusão técnica** com propostas de melhorias
 
-### 📌 Headers Alternativos:
-- Testar vulnerabilidade a falsificação de origem via headers de proxy: `X-Forwarded-For`, `Client-IP`, `Forwarded`
+---
 
-### 🔍 Proxy com Tor (em construção):
-- k6: suporte direto ao Tor via `--proxy-socks5 127.0.0.1:9050`.
+## 📂 Casos de Teste por Abordagem
 
+---
 
+## 1. ✅ [Testes Padrão](./fluxo-ideal) — *"Caminho feliz"*
 
+Teste básico do fluxo principal esperado pela aplicação.
 
+- 📎 Fluxo Ideal com autenticação, payloads válidos e headers corretos.
+
+---
+
+## 2. 📦 [Testes com Manipulação de Carga via Payload](./body-payload)
+
+Análise do comportamento da aplicação com diferentes tamanhos de corpo de requisição.
+
+### 📌 Payload Size Testing
+- 🧾 Arquivo de Requisição — 5MB  
+- 🧾 Arquivo de Requisição — 50MB  
+- 🧾 Arquivo de Requisição — 150MB  
+
+---
+
+## 3. 🔐 [Testes de Robustez no Header](./teste-header)
+
+Verificação de tratamento dos headers HTTP.
+
+### 📌 Tipos de Headers testados
+- ❌ Header Faltante  
+- ❗ Header Malformado  
+- 🛡️ Header Proxy/Security  
+
+---
+
+## 4. 🧱 [Testes de Robustez no Corpo da Requisição](./teste-tam-req)
+
+Validação de entradas anômalas no corpo da requisição.
+
+### 📌 Casos abordados
+- 🧩 Campos Extras  
+- ❌ JSON Malformado  
+- 🔀 Tipos de Dados Incorretos  
+
+---
+
+## 5. 🚦 [Teste de Throttling ou Rate Limiting](./teste-rate-limiting)
+
+Avaliação dos limites impostos pela API e seu comportamento sob pressão.
+
+### 📌 Políticas de Limitação
+- HTTP `429 Too Many Requests`
+
+### 📌 Testes com Headers Alternativos
+- `X-Forwarded-For`  
+- `Client-IP`  
+- `Forwarded`
+
+### 🔍 Proxy com Tor *(em construção)*
+```bash
+k6 run --proxy-socks5 127.0.0.1:9050 script.js
