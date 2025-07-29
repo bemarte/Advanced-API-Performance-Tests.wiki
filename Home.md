@@ -45,7 +45,8 @@ Cada tópico é formado pela seguinte estrutura de básica de tópicos:
 5. **Conclusão técnica** com propostas de melhorias
 
 > **Observação**: nesta Wiki os parâmetros de requisição e resposta são fictícios para fins didáticos.  
-> No entanto, os scripts são reais e funcionais, com base em padrões e situações vivenciadas por este que vos fala :p 
+> No entanto, os scripts são reais e funcionais, com base em padrões e situações vivenciadas por este que vos fala :p  
+> Apesar disso, é possível encontrar boas soluções para testes em [fake REST API](https://github.com/typicode/json-server) pelo github.
 ---
 
 ## 📂 Casos de Teste por Abordagem
