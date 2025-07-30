@@ -53,7 +53,7 @@ Cada tópico é formado pela seguinte estrutura de básica de tópicos:
 
 ---
 
-## 1. ✅ [Testes Padrão](./fluxo-ideal) — *"Caminho feliz"*
+## 1. ✅ [Testes Padrão](https://github.com/bemarte/Advanced-API-Performance-Tests/wiki/Teste-Padr%C3%A3o) — *"Caminho feliz"*
 
 Teste básico do fluxo principal esperado pela aplicação.
 
