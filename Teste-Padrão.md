@@ -33,7 +33,7 @@ O primeiro passo da execução técnica é a análise detalhada das requisiçõe
 Requisição (considere o header abaixo como padrão para os demais exemplos abaixo)  
 `POST https://api.exemplo-api-invalido.com.br/login`  
 `Request size: 991B = headers: 731B, body: 260B`    
-> `accept: application/json, text/plain, */*`  
+> `Content-Type: application/json`  
 > `user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Safari/546.66`  
 > `origin: https://exemplo-api-invalido.com.br`  
 > `referer: https://exemplo-api-invalido.com.br`
